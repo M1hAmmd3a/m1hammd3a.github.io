@@ -1,0 +1,2402 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل أدوات الذكاء الاصطناعي - AI Tools Directory</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            --secondary-gradient: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            --accent-gradient: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+            --purple-gradient: linear-gradient(135deg, #b537f2 0%, #8b2fc9 100%);
+            --pink-gradient: linear-gradient(135deg, #ff006e 0%, #d6005c 100%);
+            --neon-blue: #00d4ff;
+            --neon-purple: #b537f2;
+            --neon-pink: #ff006e;
+            --dark-bg: #0a0a0a;
+            --card-bg: #1a1a1a;
+            --primary-color: #00d4ff;
+            --secondary-color: #b537f2;
+            --accent-color: #ff006e;
+            --text-dark: #ffffff;
+            --text-light: #b0b0b0;
+            --bg-white: #1a1a1a;
+            --bg-light: #0f0f0f;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.5);
+            --shadow-md: 0 8px 24px rgba(0,212,255,0.3);
+            --shadow-lg: 0 15px 40px rgba(0,212,255,0.4);
+            --shadow-xl: 0 25px 70px rgba(0,212,255,0.5);
+            --shadow-glow: 0 0 40px rgba(0, 212, 255, 0.6);
+            --shadow-neon: 0 0 20px rgba(0,212,255,0.8), 0 0 40px rgba(181,55,242,0.6);
+            --border-radius: 20px;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { 
+                box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+                text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+            }
+            50% { 
+                box-shadow: 0 0 40px rgba(0, 212, 255, 0.8);
+                text-shadow: 0 0 40px rgba(0, 212, 255, 0.8);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes neon-flicker {
+            0%, 100% { opacity: 1; }
+            45% { opacity: 0.8; }
+            50% { opacity: 1; }
+            55% { opacity: 0.9; }
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at top, #1a1a2e 0%, #0a0a0a 50%, #000000 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(0, 212, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(181, 55, 242, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255, 0, 110, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+            animation: pulse-glow 8s ease-in-out infinite;
+        }
+
+        body[dir="ltr"] {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        /* Header Styles */
+        .top-header {
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(30px) saturate(180%);
+            padding: 20px 0;
+            box-shadow: 0 4px 30px rgba(0, 212, 255, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+            animation: slideInUp 0.6s ease-out;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2em;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.5));
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.8));
+        }
+
+        .logo span:first-child {
+            font-size: 1.3em;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .search-container {
+            flex: 1;
+            max-width: 550px;
+            position: relative;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px 50px 15px 25px;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 50px;
+            font-size: 16px;
+            transition: var(--transition);
+            outline: none;
+            background: rgba(26, 26, 26, 0.8);
+            color: var(--text-dark);
+            box-shadow: var(--shadow-sm);
+        }
+
+        body[dir="ltr"] .search-box {
+            padding: 15px 25px 15px 50px;
+        }
+
+        .search-box:focus {
+            box-shadow: var(--shadow-glow);
+            transform: translateY(-2px);
+            border-color: var(--neon-blue);
+            background: rgba(26, 26, 26, 0.95);
+        }
+
+        .search-box::placeholder {
+            color: var(--text-light);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-color);
+            font-size: 20px;
+            transition: var(--transition);
+        }
+
+        body[dir="ltr"] .search-icon {
+            right: auto;
+            left: 22px;
+        }
+
+        .search-box:focus ~ .search-icon {
+            transform: translateY(-50%) scale(1.2) rotate(15deg);
+            filter: drop-shadow(0 0 10px var(--neon-blue));
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .lang-toggle, .favorites-btn, .show-all-btn {
+            padding: 12px 28px;
+            border: 2px solid rgba(0, 212, 255, 0.4);
+            background: rgba(26, 26, 26, 0.8);
+            color: var(--primary-color);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            transition: var(--transition);
+            white-space: nowrap;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lang-toggle::before, .favorites-btn::before, .show-all-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-gradient);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .lang-toggle:hover::before, .favorites-btn:hover::before, .show-all-btn:hover::before {
+            left: 0;
+        }
+
+        .lang-toggle:hover, .favorites-btn:hover, .show-all-btn:hover {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+
+        .favorites-count {
+            background: var(--pink-gradient);
+            color: white;
+            border-radius: 50%;
+            padding: 3px 10px;
+            font-size: 12px;
+            margin-inline-start: 8px;
+            font-weight: 800;
+            animation: pulse-glow 2s infinite;
+        }
+
+        /* Categories Navigation */
+        .categories-nav {
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(30px) saturate(180%);
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 90px;
+            z-index: 999;
+            border-bottom: 2px solid rgba(181, 55, 242, 0.3);
+        }
+
+        .categories-scroll {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: thin;
+            scrollbar-color: var(--neon-blue) rgba(255, 255, 255, 0.1);
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .categories-scroll::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .categories-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .categories-scroll::-webkit-scrollbar-thumb {
+            background: var(--accent-gradient);
+            border-radius: 10px;
+        }
+
+        .categories-scroll::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #00d4ff 0%, #b537f2 100%);
+        }
+
+        .category-btn {
+            padding: 12px 28px;
+            border: 2px solid rgba(181, 55, 242, 0.3);
+            background: rgba(26, 26, 26, 0.6);
+            color: var(--text-light);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            white-space: nowrap;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .category-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--purple-gradient);
+            transition: var(--transition);
+            z-index: 0;
+        }
+
+        .category-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .category-btn:hover::before, .category-btn.active::before {
+            left: 0;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            color: white;
+            border-color: transparent;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(181, 55, 242, 0.5);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 50px 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 30px 60px;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 4em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.6), 0 0 60px rgba(181, 55, 242, 0.4);
+            font-weight: 900;
+            letter-spacing: -2px;
+            animation: slideInUp 0.8s ease-out, neon-flicker 5s ease-in-out infinite;
+            line-height: 1.2;
+        }
+
+        .hero .subtitle {
+            color: var(--text-light);
+            font-size: 1.5em;
+            font-weight: 500;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            animation: slideInUp 1s ease-out;
+        }
+
+        /* Ad Spaces */
+        /* 1. Hero Banner Ad - Top */
+        .ad-hero-banner {
+            max-width: 900px;
+            margin: 40px auto;
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: var(--border-radius);
+            padding: 60px 40px;
+            box-shadow: var(--shadow-xl);
+            border: 2px solid rgba(0, 212, 255, 0.2);
+            animation: slideInUp 1.2s ease-out;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ad-hero-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(0, 212, 255, 0.05), rgba(181, 55, 242, 0.05));
+            pointer-events: none;
+        }
+
+        .ad-hero-banner p {
+            color: var(--text-light);
+            font-size: 1.2em;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 2. Sidebar Ad - Fixed */
+        .ad-sidebar {
+            position: fixed;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 160px;
+            background: rgba(26, 26, 26, 0.9);
+            backdrop-filter: blur(20px);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--shadow-xl);
+            text-align: center;
+            border: 2px solid rgba(181, 55, 242, 0.3);
+            transition: var(--transition);
+            z-index: 500;
+        }
+
+        body[dir="rtl"] .ad-sidebar {
+            left: auto;
+            right: 20px;
+        }
+
+        .ad-sidebar:hover {
+            transform: translateY(-50%) scale(1.05);
+            box-shadow: 0 20px 60px rgba(181, 55, 242, 0.4);
+            border-color: rgba(181, 55, 242, 0.6);
+        }
+
+        .ad-sidebar p {
+            color: var(--text-light);
+            font-size: 0.85em;
+            font-style: italic;
+        }
+
+        /* 3. Interleaved Ad - Between Tools (تبدو مثل بطاقة أداة) */
+        .ad-interleaved {
+            background: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: var(--border-radius);
+            padding: 35px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 400px;
+            border: 2px solid rgba(255, 0, 110, 0.3);
+        }
+
+        .ad-interleaved::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-purple), var(--neon-blue));
+            background-size: 200% 100%;
+            animation: gradient-shift 3s ease infinite;
+        }
+
+        .ad-interleaved::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 0, 110, 0.15) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            transition: var(--transition);
+        }
+
+        .ad-interleaved:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(255, 0, 110, 0.4);
+            border-color: var(--neon-pink);
+        }
+
+        .ad-interleaved:hover::after {
+            width: 500px;
+            height: 500px;
+        }
+
+        .ad-interleaved-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 20px rgba(255, 0, 110, 0.6));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .ad-interleaved-title {
+            font-size: 1.8em;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 10px rgba(255, 0, 110, 0.3));
+        }
+
+        .ad-interleaved-text {
+            color: var(--text-light);
+            font-size: 1em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ad-interleaved .ad-label {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.3), rgba(181, 55, 242, 0.3));
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid rgba(255, 0, 110, 0.5);
+        }
+
+        body[dir="ltr"] .ad-interleaved .ad-label {
+            right: auto;
+            left: 15px;
+        }
+
+        /* 4. Footer Ad - Bottom */
+        .ad-footer {
+            max-width: 900px;
+            margin: 60px auto 40px;
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: var(--border-radius);
+            padding: 50px 40px;
+            box-shadow: var(--shadow-xl);
+            border: 2px solid rgba(0, 212, 255, 0.2);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ad-footer::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .ad-footer p {
+            color: var(--text-light);
+            font-size: 1.2em;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ad-label {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(181, 55, 242, 0.2));
+            color: var(--text-light);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        /* Tools Grid */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 35px;
+            animation: slideInUp 0.6s ease-out;
+        }
+
+        .tool-card {
+            background: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: var(--border-radius);
+            padding: 35px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border: 2px solid rgba(0, 212, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent-gradient);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .tool-card::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            transition: var(--transition);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.4);
+            border-color: var(--neon-blue);
+        }
+
+        .tool-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .tool-card:hover::after {
+            width: 500px;
+            height: 500px;
+        }
+
+        .tool-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tool-name {
+            font-size: 2em;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            flex: 1;
+            transition: var(--transition);
+            filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.3));
+        }
+
+        .tool-card:hover .tool-name {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.6));
+        }
+
+        .favorite-icon {
+            cursor: pointer;
+            font-size: 28px;
+            color: rgba(255, 255, 255, 0.3);
+            transition: var(--transition);
+            user-select: none;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+        }
+
+        .favorite-icon:hover {
+            color: var(--neon-pink);
+            transform: scale(1.3) rotate(10deg);
+            filter: drop-shadow(0 0 10px var(--neon-pink));
+        }
+
+        .favorite-icon.active {
+            color: var(--neon-pink);
+            animation: pulse-glow 1s infinite;
+        }
+
+        .tool-desc {
+            color: var(--text-light);
+            margin-bottom: 25px;
+            line-height: 1.8;
+            font-size: 1.08em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .features {
+            background: rgba(0, 212, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .features h4 {
+            background: var(--purple-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            font-size: 1.15em;
+            font-weight: 800;
+        }
+
+        .features ul {
+            list-style: none;
+        }
+
+        .features li {
+            padding: 10px 0;
+            color: var(--text-light);
+            position: relative;
+            padding-inline-start: 30px;
+            font-size: 0.98em;
+            transition: var(--transition);
+        }
+
+        .features li:hover {
+            padding-inline-start: 35px;
+            color: var(--neon-blue);
+        }
+
+        .features li::before {
+            content: '⚡';
+            position: absolute;
+            inset-inline-start: 0;
+            font-size: 1.2em;
+            color: var(--neon-blue);
+        }
+
+        .tool-link {
+            display: inline-block;
+            background: var(--accent-gradient);
+            color: white;
+            padding: 14px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            margin-top: 20px;
+            transition: var(--transition);
+            font-weight: 700;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .tool-link::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: var(--transition);
+        }
+
+        .tool-link:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .tool-link:hover {
+            transform: scale(1.08) translateY(-2px);
+            box-shadow: 0 15px 50px rgba(0, 212, 255, 0.6);
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 80px 30px;
+            color: white;
+            animation: slideInUp 0.6s ease-out;
+        }
+
+        .no-results h2 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+        }
+
+        .no-results p {
+            font-size: 1.3em;
+            color: var(--text-light);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .ad-sidebar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .header-container {
+                justify-content: center;
+                padding: 0 20px;
+            }
+
+            .search-container {
+                order: 3;
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .header-actions {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .categories-nav {
+                top: 150px;
+                padding: 15px 0;
+                position: sticky;
+            }
+
+            .categories-scroll {
+                padding: 0 15px;
+                gap: 10px;
+                /* إضافة مؤشر بصري للتمرير */
+                position: relative;
+            }
+
+            .categories-scroll::after {
+                content: '→';
+                position: sticky;
+                left: calc(100% - 40px);
+                background: linear-gradient(90deg, transparent, rgba(26, 26, 26, 0.98));
+                color: var(--neon-blue);
+                padding: 0 15px;
+                font-size: 1.5em;
+                display: flex;
+                align-items: center;
+                pointer-events: none;
+                animation: pulse-glow 2s infinite;
+            }
+
+            body[dir="ltr"] .categories-scroll::after {
+                content: '←';
+                left: auto;
+                right: calc(100% - 40px);
+                background: linear-gradient(270deg, transparent, rgba(26, 26, 26, 0.98));
+            }
+
+            .category-btn {
+                padding: 10px 20px;
+                font-size: 13px;
+                gap: 8px;
+                min-width: fit-content;
+            }
+
+            .ad-hero-banner {
+                padding: 40px 20px;
+            }
+
+            .ad-interleaved {
+                padding: 30px 20px;
+                min-height: 350px;
+            }
+
+            .ad-interleaved-icon {
+                font-size: 3em;
+            }
+
+            .ad-interleaved-title {
+                font-size: 1.5em;
+            }
+
+            .ad-footer {
+                padding: 40px 20px;
+            }
+
+            .container {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tool-card {
+                padding: 25px;
+            }
+
+            .tool-name {
+                font-size: 1.6em;
+            }
+
+            .hero h1 {
+                font-size: 2em;
+            }
+
+            .hero .subtitle {
+                font-size: 1.1em;
+            }
+
+            .lang-toggle, .favorites-btn, .show-all-btn {
+                padding: 10px 20px;
+                font-size: 13px;
+            }
+
+            .ad-space {
+                margin: 30px auto;
+                padding: 30px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Ad - Fixed (Desktop Only) -->
+    <div class="ad-sidebar">
+        <span class="ad-label">مساحة إعلانية</span>
+        <p>[ 160x600 - إعلان جانبي ]</p>
+        <!-- ضع كود إعلانك هنا -->
+    </div>
+
+    <!-- Top Header -->
+    <div class="top-header">
+        <div class="header-container">
+            <div class="logo">
+                <span>🤖</span>
+                <span id="logoText">دليل AI</span>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" class="search-box" id="searchBox" placeholder="ابحث عن أداة...">
+                <span class="search-icon">🔍</span>
+            </div>
+            
+            <div class="header-actions">
+                <button class="show-all-btn" id="showAllBtn">
+                    <span id="showAllText">جميع الأدوات</span>
+                </button>
+                <button class="favorites-btn" id="favoritesBtn">
+                    <span id="favoritesText">المفضلة</span>
+                    <span class="favorites-count" id="favCount">0</span>
+                </button>
+                <button class="lang-toggle" id="langToggle">English</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories Navigation -->
+    <div class="categories-nav">
+        <div class="categories-scroll" id="categoriesNav">
+            <!-- Categories will be inserted here -->
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="hero" id="hero">
+            <h1 id="mainTitle">🤖 دليل أدوات الذكاء الاصطناعي</h1>
+            <p class="subtitle" id="mainSubtitle">اكتشف أفضل أدوات الذكاء الاصطناعي لمجالك</p>
+            
+            <!-- Hero Banner Ad - Top (1) -->
+            <div class="ad-hero-banner">
+                <span class="ad-label">مساحة إعلانية مميزة</span>
+                <p>[ 728x90 أو 970x250 - إعلان بانر علوي ]</p>
+                <!-- ضع كود إعلانك هنا -->
+            </div>
+        </div>
+
+        <div class="tools-grid" id="toolsGrid">
+            <!-- Tools will be inserted here -->
+        </div>
+
+        <!-- Footer Ad - Bottom (4) -->
+        <div class="ad-footer">
+            <span class="ad-label">مساحة إعلانية</span>
+            <p>[ 728x90 - إعلان أسفل الصفحة ]</p>
+            <!-- ضع كود إعلانك هنا -->
+        </div>
+
+        <div class="no-results" id="noResults" style="display: none;">
+            <h2 id="noResultsTitle">😕 لم يتم العثور على نتائج</h2>
+            <p id="noResultsText">جرب البحث بكلمات مختلفة</p>
+        </div>
+    </div>
+
+    <script>
+        // Translations
+        const translations = {
+            ar: {
+                logoText: 'دليل AI',
+                searchPlaceholder: 'ابحث عن أداة...',
+                showAllText: 'جميع الأدوات',
+                favoritesText: 'المفضلة',
+                mainTitle: '🤖 دليل أدوات الذكاء الاصطناعي',
+                mainSubtitle: 'اكتشف أفضل أدوات الذكاء الاصطناعي لمجالك',
+                noResultsTitle: '😕 لم يتم العثور على نتائج',
+                noResultsText: 'جرب البحث بكلمات مختلفة',
+                visitTool: 'زيارة الأداة →',
+                mainFeatures: 'المميزات الرئيسية:',
+                categories: {
+                    all: '🌟 الكل',
+                    study: '📚 الدراسة',
+                    programming: '💻 البرمجة',
+                    design: '🎨 التصميم',
+                    images: '🖼️ الصور',
+                    translation: '🌍 الترجمة',
+                    video: '🎬 الفيديو',
+                    freelance: '💼 العمل الحر',
+                    websites: '🌐 المواقع',
+                    seo: '📈 السيو'
+                }
+            },
+            en: {
+                logoText: 'AI Directory',
+                searchPlaceholder: 'Search for a tool...',
+                showAllText: 'All Tools',
+                favoritesText: 'Favorites',
+                mainTitle: '🤖 AI Tools Directory',
+                mainSubtitle: 'Discover the best AI tools for your field',
+                noResultsTitle: '😕 No Results Found',
+                noResultsText: 'Try searching with different keywords',
+                visitTool: 'Visit Tool →',
+                mainFeatures: 'Key Features:',
+                categories: {
+                    all: '🌟 All',
+                    study: '📚 Study',
+                    programming: '💻 Programming',
+                    design: '🎨 Design',
+                    images: '🖼️ Images',
+                    translation: '🌍 Translation',
+                    video: '🎬 Video',
+                    freelance: '💼 Freelance',
+                    websites: '🌐 Websites',
+                    seo: '📈 SEO'
+                }
+            }
+        };
+
+        // Tools Data - 10 tools per category
+        const toolsData = {
+            study: [
+                {
+                    name: 'ChatGPT',
+                    desc: {
+                        ar: 'مساعد ذكي للإجابة على الأسئلة وشرح المفاهيم المعقدة',
+                        en: 'Smart assistant for answering questions and explaining complex concepts'
+                    },
+                    features: {
+                        ar: ['شرح المواضيع الدراسية', 'حل المسائل الرياضية', 'كتابة الأبحاث', 'ترجمة النصوص'],
+                        en: ['Explain study topics', 'Solve math problems', 'Write research', 'Translate texts']
+                    },
+                    link: 'https://chat.openai.com'
+                },
+                {
+                    name: 'Quillbot',
+                    desc: {
+                        ar: 'أداة لإعادة صياغة النصوص وتحسين الكتابة الأكاديمية',
+                        en: 'Tool for paraphrasing texts and improving academic writing'
+                    },
+                    features: {
+                        ar: ['إعادة صياغة ذكية', 'تصحيح القواعد', 'تلخيص النصوص', 'كشف الانتحال'],
+                        en: ['Smart paraphrasing', 'Grammar correction', 'Text summarization', 'Plagiarism detection']
+                    },
+                    link: 'https://quillbot.com'
+                },
+                {
+                    name: 'Grammarly',
+                    desc: {
+                        ar: 'مساعد كتابة لتحسين القواعد والإملاء',
+                        en: 'Writing assistant for improving grammar and spelling'
+                    },
+                    features: {
+                        ar: ['تصحيح إملائي', 'تحسين الأسلوب', 'اقتراحات متقدمة', 'كشف السرقة الأدبية'],
+                        en: ['Spelling correction', 'Style improvement', 'Advanced suggestions', 'Plagiarism detection']
+                    },
+                    link: 'https://grammarly.com'
+                },
+                {
+                    name: 'Notion AI',
+                    desc: {
+                        ar: 'أداة لتنظيم الملاحظات وإدارة المشاريع الدراسية',
+                        en: 'Tool for organizing notes and managing study projects'
+                    },
+                    features: {
+                        ar: ['تنظيم الملاحظات', 'إنشاء جداول', 'كتابة تلقائية', 'قواعد بيانات'],
+                        en: ['Organize notes', 'Create tables', 'Auto-write', 'Databases']
+                    },
+                    link: 'https://notion.so'
+                },
+                {
+                    name: 'Wolfram Alpha',
+                    desc: {
+                        ar: 'محرك حسابي لحل المسائل الرياضية والعلمية',
+                        en: 'Computational engine for solving mathematical and scientific problems'
+                    },
+                    features: {
+                        ar: ['حل المعادلات', 'رسم الدوال', 'إحصائيات', 'معلومات علمية'],
+                        en: ['Solve equations', 'Plot functions', 'Statistics', 'Scientific info']
+                    },
+                    link: 'https://wolframalpha.com'
+                },
+                {
+                    name: 'Perplexity AI',
+                    desc: {
+                        ar: 'محرك بحث ذكي مع إجابات مدعومة بالمصادر',
+                        en: 'Smart search engine with source-backed answers'
+                    },
+                    features: {
+                        ar: ['بحث متقدم', 'إجابات دقيقة', 'مصادر موثوقة', 'تحليل شامل'],
+                        en: ['Advanced search', 'Accurate answers', 'Reliable sources', 'Comprehensive analysis']
+                    },
+                    link: 'https://perplexity.ai'
+                },
+                {
+                    name: 'Claude AI',
+                    desc: {
+                        ar: 'مساعد ذكي لتحليل النصوص الطويلة والأبحاث',
+                        en: 'Smart assistant for analyzing long texts and research'
+                    },
+                    features: {
+                        ar: ['تحليل مستندات', 'ملخصات ذكية', 'إجابات تفصيلية', 'فهم سياقي'],
+                        en: ['Document analysis', 'Smart summaries', 'Detailed answers', 'Contextual understanding']
+                    },
+                    link: 'https://claude.ai'
+                },
+                {
+                    name: 'Elicit',
+                    desc: {
+                        ar: 'مساعد بحث للعثور على الأوراق العلمية وتلخيصها',
+                        en: 'Research assistant to find and summarize scientific papers'
+                    },
+                    features: {
+                        ar: ['بحث علمي', 'تلخيص أوراق', 'استخلاص بيانات', 'مراجع موثوقة'],
+                        en: ['Scientific search', 'Paper summaries', 'Data extraction', 'Reliable references']
+                    },
+                    link: 'https://elicit.org'
+                },
+                {
+                    name: 'Jenni AI',
+                    desc: {
+                        ar: 'مساعد كتابة الأبحاث والمقالات الأكاديمية',
+                        en: 'Research and academic article writing assistant'
+                    },
+                    features: {
+                        ar: ['كتابة أكاديمية', 'اقتباسات تلقائية', 'إعادة صياغة', 'تنسيق احترافي'],
+                        en: ['Academic writing', 'Auto citations', 'Paraphrasing', 'Professional formatting']
+                    },
+                    link: 'https://jenni.ai'
+                },
+                {
+                    name: 'Consensus',
+                    desc: {
+                        ar: 'محرك بحث علمي يستخدم الذكاء الاصطناعي',
+                        en: 'AI-powered scientific search engine'
+                    },
+                    features: {
+                        ar: ['بحث في الأوراق العلمية', 'نتائج موثوقة', 'تحليل آلي', 'إجماع علمي'],
+                        en: ['Search scientific papers', 'Reliable results', 'Auto analysis', 'Scientific consensus']
+                    },
+                    link: 'https://consensus.app'
+                }
+            ],
+            programming: [
+                {
+                    name: 'GitHub Copilot',
+                    desc: {
+                        ar: 'مساعد برمجة يكتب الكود معك باستخدام الذكاء الاصطناعي',
+                        en: 'Programming assistant that writes code with you using AI'
+                    },
+                    features: {
+                        ar: ['إكمال الكود تلقائياً', 'اقتراحات ذكية', 'دعم لغات متعددة', 'تكامل مع VS Code'],
+                        en: ['Auto code completion', 'Smart suggestions', 'Multi-language support', 'VS Code integration']
+                    },
+                    link: 'https://github.com/features/copilot'
+                },
+                {
+                    name: 'Cursor',
+                    desc: {
+                        ar: 'محرر كود مدعوم بالذكاء الاصطناعي',
+                        en: 'AI-powered code editor'
+                    },
+                    features: {
+                        ar: ['تحرير ذكي', 'دردشة مع الكود', 'إعادة هيكلة', 'توليد اختبارات'],
+                        en: ['Smart editing', 'Chat with code', 'Refactoring', 'Test generation']
+                    },
+                    link: 'https://cursor.sh'
+                },
+                {
+                    name: 'Tabnine',
+                    desc: {
+                        ar: 'أداة إكمال تلقائي للكود تدعم جميع لغات البرمجة',
+                        en: 'Auto-completion tool supporting all programming languages'
+                    },
+                    features: {
+                        ar: ['إكمال سطر كامل', 'تعلم من أسلوبك', 'خصوصية البيانات', 'دعم IDEs متعددة'],
+                        en: ['Full line completion', 'Learn from your style', 'Data privacy', 'Multiple IDEs support']
+                    },
+                    link: 'https://tabnine.com'
+                },
+                {
+                    name: 'Replit AI',
+                    desc: {
+                        ar: 'منصة برمجة سحابية مع مساعد ذكاء اصطناعي',
+                        en: 'Cloud programming platform with AI assistant'
+                    },
+                    features: {
+                        ar: ['برمجة مباشرة', 'توليد كود', 'تصحيح أخطاء', 'نشر فوري'],
+                        en: ['Live coding', 'Code generation', 'Bug fixing', 'Instant deployment']
+                    },
+                    link: 'https://replit.com'
+                },
+                {
+                    name: 'Amazon CodeWhisperer',
+                    desc: {
+                        ar: 'مساعد برمجة من أمازون لتسريع التطوير',
+                        en: 'Amazon programming assistant to speed up development'
+                    },
+                    features: {
+                        ar: ['اقتراحات كود', 'فحص أمني', 'دعم AWS', 'مجاني للطلاب'],
+                        en: ['Code suggestions', 'Security scan', 'AWS support', 'Free for students']
+                    },
+                    link: 'https://aws.amazon.com/codewhisperer'
+                },
+                {
+                    name: 'Codeium',
+                    desc: {
+                        ar: 'إكمال كود مجاني بالكامل مع ذكاء اصطناعي',
+                        en: 'Completely free code completion with AI'
+                    },
+                    features: {
+                        ar: ['مجاني تماماً', '70+ لغة برمجة', 'سرعة عالية', 'خصوصية محمية'],
+                        en: ['Completely free', '70+ languages', 'High speed', 'Privacy protected']
+                    },
+                    link: 'https://codeium.com'
+                },
+                {
+                    name: 'Phind',
+                    desc: {
+                        ar: 'محرك بحث مخصص للمطورين مع ذكاء اصطناعي',
+                        en: 'Search engine for developers with AI'
+                    },
+                    features: {
+                        ar: ['بحث برمجي', 'أمثلة كود', 'شروحات تفصيلية', 'حلول سريعة'],
+                        en: ['Programming search', 'Code examples', 'Detailed explanations', 'Quick solutions']
+                    },
+                    link: 'https://phind.com'
+                },
+                {
+                    name: 'Sourcegraph Cody',
+                    desc: {
+                        ar: 'مساعد ذكي لفهم وتطوير الأكواد الضخمة',
+                        en: 'Smart assistant to understand and develop large codebases'
+                    },
+                    features: {
+                        ar: ['فهم الكود', 'بحث متقدم', 'توثيق تلقائي', 'تحليل شامل'],
+                        en: ['Code understanding', 'Advanced search', 'Auto documentation', 'Comprehensive analysis']
+                    },
+                    link: 'https://sourcegraph.com/cody'
+                },
+                {
+                    name: 'MutableAI',
+                    desc: {
+                        ar: 'توليد كود واختبارات تلقائياً',
+                        en: 'Automatically generate code and tests'
+                    },
+                    features: {
+                        ar: ['توليد اختبارات', 'إكمال كود', 'إعادة بناء', 'توثيق سريع'],
+                        en: ['Test generation', 'Code completion', 'Refactoring', 'Quick documentation']
+                    },
+                    link: 'https://mutable.ai'
+                },
+                {
+                    name: 'Blackbox AI',
+                    desc: {
+                        ar: 'نسخ ولصق الكود من أي مكان مع شرح ذكي',
+                        en: 'Copy and paste code from anywhere with smart explanation'
+                    },
+                    features: {
+                        ar: ['نسخ كود', 'شرح تفصيلي', 'تحويل لغات', 'بحث في GitHub'],
+                        en: ['Code copying', 'Detailed explanation', 'Language conversion', 'GitHub search']
+                    },
+                    link: 'https://blackbox.ai'
+                }
+            ],
+            design: [
+                {
+                    name: 'Canva AI',
+                    desc: {
+                        ar: 'منصة تصميم شاملة مع ميزات ذكاء اصطناعي متقدمة',
+                        en: 'Comprehensive design platform with advanced AI features'
+                    },
+                    features: {
+                        ar: ['تصميم تلقائي', 'إزالة خلفية', 'توليد نصوص', 'قوالب جاهزة'],
+                        en: ['Auto design', 'Background removal', 'Text generation', 'Ready templates']
+                    },
+                    link: 'https://canva.com'
+                },
+                {
+                    name: 'Adobe Firefly',
+                    desc: {
+                        ar: 'مجموعة أدوات إبداعية من أدوبي بالذكاء الاصطناعي',
+                        en: 'Creative toolkit from Adobe with AI'
+                    },
+                    features: {
+                        ar: ['توليد صور', 'تأثيرات نصية', 'تعبئة توليدية', 'إعادة تلوين'],
+                        en: ['Image generation', 'Text effects', 'Generative fill', 'Recoloring']
+                    },
+                    link: 'https://firefly.adobe.com'
+                },
+                {
+                    name: 'Figma AI',
+                    desc: {
+                        ar: 'أداة تصميم تعاونية مع قدرات ذكاء اصطناعي',
+                        en: 'Collaborative design tool with AI capabilities'
+                    },
+                    features: {
+                        ar: ['تصميم واجهات', 'نماذج أولية', 'تعاون فوري', 'مكونات ذكية'],
+                        en: ['UI design', 'Prototyping', 'Real-time collaboration', 'Smart components']
+                    },
+                    link: 'https://figma.com'
+                },
+                {
+                    name: 'Looka',
+                    desc: {
+                        ar: 'تصميم شعارات احترافية بالذكاء الاصطناعي',
+                        en: 'Professional logo design with AI'
+                    },
+                    features: {
+                        ar: ['تصميم شعار', 'هوية كاملة', 'تعديل سهل', 'جودة عالية'],
+                        en: ['Logo design', 'Complete identity', 'Easy editing', 'High quality']
+                    },
+                    link: 'https://looka.com'
+                },
+                {
+                    name: 'Uizard',
+                    desc: {
+                        ar: 'تحويل الرسومات إلى تصاميم رقمية',
+                        en: 'Convert sketches to digital designs'
+                    },
+                    features: {
+                        ar: ['تصميم تطبيقات', 'رسم يدوي إلى رقمي', 'قوالب متعددة', 'تصدير سريع'],
+                        en: ['App design', 'Hand-drawn to digital', 'Multiple templates', 'Quick export']
+                    },
+                    link: 'https://uizard.io'
+                },
+                {
+                    name: 'Khroma',
+                    desc: {
+                        ar: 'توليد لوحات ألوان مخصصة بالذكاء الاصطناعي',
+                        en: 'Generate custom color palettes with AI'
+                    },
+                    features: {
+                        ar: ['ألوان متناسقة', 'تعلم من تفضيلاتك', 'لوحات لا نهائية', 'تصدير سهل'],
+                        en: ['Harmonious colors', 'Learn your preferences', 'Infinite palettes', 'Easy export']
+                    },
+                    link: 'https://khroma.co'
+                },
+                {
+                    name: 'Designs AI',
+                    desc: {
+                        ar: 'إنشاء شعارات وفيديوهات ومنشورات بالذكاء الاصطناعي',
+                        en: 'Create logos, videos, and posts with AI'
+                    },
+                    features: {
+                        ar: ['شعارات', 'فيديوهات', 'منشورات', 'أدوات متعددة'],
+                        en: ['Logos', 'Videos', 'Posts', 'Multiple tools']
+                    },
+                    link: 'https://designs.ai'
+                },
+                {
+                    name: 'Vectorizer AI',
+                    desc: {
+                        ar: 'تحويل الصور النقطية إلى صور متجهة',
+                        en: 'Convert raster images to vector'
+                    },
+                    features: {
+                        ar: ['تحويل ذكي', 'جودة عالية', 'معالجة سريعة', 'صيغ متعددة'],
+                        en: ['Smart conversion', 'High quality', 'Fast processing', 'Multiple formats']
+                    },
+                    link: 'https://vectorizer.ai'
+                },
+                {
+                    name: 'Autodraw',
+                    desc: {
+                        ar: 'تحويل الرسومات البسيطة إلى رسوم احترافية',
+                        en: 'Convert simple drawings to professional illustrations'
+                    },
+                    features: {
+                        ar: ['رسم تلقائي', 'اقتراحات ذكية', 'مكتبة ضخمة', 'مجاني تماماً'],
+                        en: ['Auto drawing', 'Smart suggestions', 'Huge library', 'Completely free']
+                    },
+                    link: 'https://autodraw.com'
+                },
+                {
+                    name: 'Photopea',
+                    desc: {
+                        ar: 'محرر صور متقدم مع ذكاء اصطناعي مجاني',
+                        en: 'Advanced photo editor with free AI'
+                    },
+                    features: {
+                        ar: ['تحرير احترافي', 'أدوات متقدمة', 'دعم PSD', 'مجاني بالكامل'],
+                        en: ['Professional editing', 'Advanced tools', 'PSD support', 'Completely free']
+                    },
+                    link: 'https://photopea.com'
+                }
+            ],
+            images: [
+                {
+                    name: 'Midjourney',
+                    desc: {
+                        ar: 'أحد أقوى أدوات توليد الصور بالذكاء الاصطناعي',
+                        en: 'One of the most powerful AI image generation tools'
+                    },
+                    features: {
+                        ar: ['صور فنية عالية', 'أنماط متعددة', 'دقة عالية', 'مجتمع إبداعي'],
+                        en: ['High artistic images', 'Multiple styles', 'High resolution', 'Creative community']
+                    },
+                    link: 'https://midjourney.com'
+                },
+                {
+                    name: 'DALL-E 3',
+                    desc: {
+                        ar: 'مولد صور متقدم من OpenAI',
+                        en: 'Advanced image generator from OpenAI'
+                    },
+                    features: {
+                        ar: ['فهم دقيق للنص', 'صور واقعية', 'تحرير ذكي', 'جودة ممتازة'],
+                        en: ['Accurate text understanding', 'Realistic images', 'Smart editing', 'Excellent quality']
+                    },
+                    link: 'https://openai.com/dall-e-3'
+                },
+                {
+                    name: 'Stable Diffusion',
+                    desc: {
+                        ar: 'توليد صور مفتوح المصدر بجودة عالية',
+                        en: 'Open-source high-quality image generation'
+                    },
+                    features: {
+                        ar: ['مفتوح المصدر', 'تخصيص كامل', 'نماذج متعددة', 'مجاني'],
+                        en: ['Open source', 'Full customization', 'Multiple models', 'Free']
+                    },
+                    link: 'https://stability.ai'
+                },
+                {
+                    name: 'Leonardo AI',
+                    desc: {
+                        ar: 'توليد صور فنية وتصاميم إبداعية',
+                        en: 'Generate artistic images and creative designs'
+                    },
+                    features: {
+                        ar: ['توليد سريع', 'أنماط فنية', 'تحكم دقيق', 'مولد يومي مجاني'],
+                        en: ['Fast generation', 'Artistic styles', 'Precise control', 'Free daily tokens']
+                    },
+                    link: 'https://leonardo.ai'
+                },
+                {
+                    name: 'Remove.bg',
+                    desc: {
+                        ar: 'إزالة خلفية الصور تلقائياً بدقة عالية',
+                        en: 'Automatically remove image backgrounds with high accuracy'
+                    },
+                    features: {
+                        ar: ['إزالة فورية', 'دقة عالية', 'معالجة دفعية', 'API متاح'],
+                        en: ['Instant removal', 'High accuracy', 'Batch processing', 'API available']
+                    },
+                    link: 'https://remove.bg'
+                },
+                {
+                    name: 'Ideogram',
+                    desc: {
+                        ar: 'توليد صور مع نصوص واضحة ومقروءة',
+                        en: 'Generate images with clear and readable text'
+                    },
+                    features: {
+                        ar: ['نصوص دقيقة', 'تصاميم جرافيك', 'جودة عالية', 'سهل الاستخدام'],
+                        en: ['Accurate text', 'Graphic designs', 'High quality', 'Easy to use']
+                    },
+                    link: 'https://ideogram.ai'
+                },
+                {
+                    name: 'Playground AI',
+                    desc: {
+                        ar: 'منصة شاملة لتوليد وتحرير الصور',
+                        en: 'Comprehensive platform for generating and editing images'
+                    },
+                    features: {
+                        ar: ['توليد متقدم', 'تحرير قوي', 'فلاتر متعددة', '1000 صورة مجانية يومياً'],
+                        en: ['Advanced generation', 'Powerful editing', 'Multiple filters', '1000 free images daily']
+                    },
+                    link: 'https://playgroundai.com'
+                },
+                {
+                    name: 'Clipdrop',
+                    desc: {
+                        ar: 'مجموعة أدوات لتحرير الصور بالذكاء الاصطناعي',
+                        en: 'AI image editing toolkit'
+                    },
+                    features: {
+                        ar: ['إزالة خلفية', 'تكبير صور', 'إزالة عناصر', 'استبدال سماء'],
+                        en: ['Background removal', 'Image upscaling', 'Remove objects', 'Sky replacement']
+                    },
+                    link: 'https://clipdrop.co'
+                },
+                {
+                    name: 'Artbreeder',
+                    desc: {
+                        ar: 'دمج ومزج الصور لإنشاء أعمال فنية جديدة',
+                        en: 'Merge and blend images to create new artworks'
+                    },
+                    features: {
+                        ar: ['مزج صور', 'وجوه مولدة', 'مناظر طبيعية', 'تحكم إبداعي'],
+                        en: ['Image blending', 'Generated faces', 'Landscapes', 'Creative control']
+                    },
+                    link: 'https://artbreeder.com'
+                },
+                {
+                    name: 'Upscayl',
+                    desc: {
+                        ar: 'تكبير الصور مجاناً بدون فقدان الجودة',
+                        en: 'Free image upscaling without quality loss'
+                    },
+                    features: {
+                        ar: ['تكبير ذكي', 'مفتوح المصدر', 'مجاني تماماً', 'بدون حدود'],
+                        en: ['Smart upscaling', 'Open source', 'Completely free', 'No limits']
+                    },
+                    link: 'https://upscayl.github.io'
+                }
+            ],
+            translation: [
+                {
+                    name: 'DeepL',
+                    desc: {
+                        ar: 'أفضل أداة ترجمة بالذكاء الاصطناعي للدقة والطبيعية',
+                        en: 'Best AI translation tool for accuracy and naturalness'
+                    },
+                    features: {
+                        ar: ['ترجمة طبيعية', '31 لغة', 'ترجمة ملفات', 'سياقية دقيقة'],
+                        en: ['Natural translation', '31 languages', 'File translation', 'Precise contextual']
+                    },
+                    link: 'https://deepl.com'
+                },
+                {
+                    name: 'Google Translate',
+                    desc: {
+                        ar: 'خدمة ترجمة شاملة تدعم أكثر من 100 لغة',
+                        en: 'Comprehensive translation service supporting 100+ languages'
+                    },
+                    features: {
+                        ar: ['133+ لغة', 'ترجمة فورية', 'ترجمة صور', 'محادثات صوتية'],
+                        en: ['133+ languages', 'Instant translation', 'Image translation', 'Voice conversations']
+                    },
+                    link: 'https://translate.google.com'
+                },
+                {
+                    name: 'Reverso',
+                    desc: {
+                        ar: 'ترجمة مع أمثلة من السياق الحقيقي',
+                        en: 'Translation with examples from real context'
+                    },
+                    features: {
+                        ar: ['أمثلة واقعية', 'تصريف أفعال', 'قاموس شامل', 'نطق الكلمات'],
+                        en: ['Real examples', 'Verb conjugation', 'Comprehensive dictionary', 'Word pronunciation']
+                    },
+                    link: 'https://reverso.net'
+                },
+                {
+                    name: 'Papago',
+                    desc: {
+                        ar: 'ترجمة متخصصة للغات الآسيوية',
+                        en: 'Specialized translation for Asian languages'
+                    },
+                    features: {
+                        ar: ['لغات آسيوية', 'ترجمة دقيقة', 'واجهة بسيطة', 'ترجمة صور'],
+                        en: ['Asian languages', 'Accurate translation', 'Simple interface', 'Image translation']
+                    },
+                    link: 'https://papago.naver.com'
+                },
+                {
+                    name: 'Microsoft Translator',
+                    desc: {
+                        ar: 'ترجمة فورية للمحادثات والنصوص',
+                        en: 'Real-time translation for conversations and texts'
+                    },
+                    features: {
+                        ar: ['100+ لغة', 'محادثات جماعية', 'ترجمة فورية', 'تطبيق متكامل'],
+                        en: ['100+ languages', 'Group conversations', 'Real-time translation', 'Integrated app']
+                    },
+                    link: 'https://translator.microsoft.com'
+                },
+                {
+                    name: 'iTranslate',
+                    desc: {
+                        ar: 'ترجمة صوتية ونصية احترافية',
+                        en: 'Professional voice and text translation'
+                    },
+                    features: {
+                        ar: ['ترجمة صوتية', '100+ لغة', 'دعم لهجات', 'وضع عدم اتصال'],
+                        en: ['Voice translation', '100+ languages', 'Dialect support', 'Offline mode']
+                    },
+                    link: 'https://itranslate.com'
+                },
+                {
+                    name: 'Linguee',
+                    desc: {
+                        ar: 'قاموس ومحرك بحث للترجمات الموثوقة',
+                        en: 'Dictionary and search engine for reliable translations'
+                    },
+                    features: {
+                        ar: ['ترجمات محترفة', 'أمثلة متعددة', 'مصادر موثوقة', 'بحث سريع'],
+                        en: ['Professional translations', 'Multiple examples', 'Reliable sources', 'Fast search']
+                    },
+                    link: 'https://linguee.com'
+                },
+                {
+                    name: 'Yandex Translate',
+                    desc: {
+                        ar: 'خدمة ترجمة روسية قوية لأكثر من 90 لغة',
+                        en: 'Powerful Russian translation service for 90+ languages'
+                    },
+                    features: {
+                        ar: ['90+ لغة', 'ترجمة مواقع', 'ترجمة صور', 'قاموس مدمج'],
+                        en: ['90+ languages', 'Website translation', 'Image translation', 'Integrated dictionary']
+                    },
+                    link: 'https://translate.yandex.com'
+                },
+                {
+                    name: 'Systran',
+                    desc: {
+                        ar: 'ترجمة احترافية للشركات والمؤسسات',
+                        en: 'Professional translation for businesses and institutions'
+                    },
+                    features: {
+                        ar: ['ترجمة احترافية', 'حماية بيانات', 'قطاعات متخصصة', 'دقة عالية'],
+                        en: ['Professional translation', 'Data protection', 'Specialized sectors', 'High accuracy']
+                    },
+                    link: 'https://systran.io'
+                },
+                {
+                    name: 'WorldLingo',
+                    desc: {
+                        ar: 'ترجمة نصوص ومواقع ومستندات',
+                        en: 'Translate texts, websites, and documents'
+                    },
+                    features: {
+                        ar: ['ترجمة مواقع', 'بريد إلكتروني', 'مستندات', 'خدمات احترافية'],
+                        en: ['Website translation', 'Email', 'Documents', 'Professional services']
+                    },
+                    link: 'https://worldlingo.com'
+                }
+            ],
+            video: [
+                {
+                    name: 'Runway ML',
+                    desc: {
+                        ar: 'مجموعة أدوات متقدمة لإنتاج الفيديو بالذكاء الاصطناعي',
+                        en: 'Advanced toolkit for AI video production'
+                    },
+                    features: {
+                        ar: ['توليد فيديو', 'إزالة خلفية', 'تأثيرات خاصة', 'تحرير ذكي'],
+                        en: ['Video generation', 'Background removal', 'Special effects', 'Smart editing']
+                    },
+                    link: 'https://runwayml.com'
+                },
+                {
+                    name: 'Synthesia',
+                    desc: {
+                        ar: 'إنشاء فيديوهات بمقدمين افتراضيين',
+                        en: 'Create videos with virtual presenters'
+                    },
+                    features: {
+                        ar: ['مقدمون AI', '120+ لغة', 'قوالب جاهزة', 'بدون كاميرا'],
+                        en: ['AI presenters', '120+ languages', 'Ready templates', 'No camera']
+                    },
+                    link: 'https://synthesia.io'
+                },
+                {
+                    name: 'Pictory',
+                    desc: {
+                        ar: 'تحويل النصوص والمقالات إلى فيديوهات',
+                        en: 'Convert texts and articles to videos'
+                    },
+                    features: {
+                        ar: ['نص إلى فيديو', 'تلخيص فيديو', 'ترجمات تلقائية', 'مكتبة ضخمة'],
+                        en: ['Text to video', 'Video summarization', 'Auto captions', 'Huge library']
+                    },
+                    link: 'https://pictory.ai'
+                },
+                {
+                    name: 'Descript',
+                    desc: {
+                        ar: 'تحرير فيديو وبودكاست بالنص',
+                        en: 'Edit video and podcast with text'
+                    },
+                    features: {
+                        ar: ['تحرير نصي', 'إزالة حشو', 'استنساخ صوت', 'ترجمات سريعة'],
+                        en: ['Text editing', 'Filler removal', 'Voice cloning', 'Quick transcription']
+                    },
+                    link: 'https://descript.com'
+                },
+                {
+                    name: 'Fliki',
+                    desc: {
+                        ar: 'إنشاء فيديوهات من النصوص بأصوات واقعية',
+                        en: 'Create videos from text with realistic voices'
+                    },
+                    features: {
+                        ar: ['نص إلى فيديو', '75+ لغة', 'أصوات طبيعية', 'قوالب متنوعة'],
+                        en: ['Text to video', '75+ languages', 'Natural voices', 'Diverse templates']
+                    },
+                    link: 'https://fliki.ai'
+                },
+                {
+                    name: 'InVideo AI',
+                    desc: {
+                        ar: 'صنع فيديوهات احترافية بسرعة فائقة',
+                        en: 'Create professional videos super fast'
+                    },
+                    features: {
+                        ar: ['5000+ قالب', 'تحرير سهل', 'موسيقى مجانية', 'تصدير HD'],
+                        en: ['5000+ templates', 'Easy editing', 'Free music', 'HD export']
+                    },
+                    link: 'https://invideo.io'
+                },
+                {
+                    name: 'Lumen5',
+                    desc: {
+                        ar: 'تحويل المقالات إلى فيديوهات جذابة',
+                        en: 'Convert articles to engaging videos'
+                    },
+                    features: {
+                        ar: ['محتوى تلقائي', 'تصاميم جاهزة', 'وسائط مجانية', 'علامة تجارية'],
+                        en: ['Auto content', 'Ready designs', 'Free media', 'Branding']
+                    },
+                    link: 'https://lumen5.com'
+                },
+                {
+                    name: 'HeyGen',
+                    desc: {
+                        ar: 'فيديوهات بأفاتار واقعية للتسويق',
+                        en: 'Videos with realistic avatars for marketing'
+                    },
+                    features: {
+                        ar: ['أفاتار واقعية', '40+ لغة', 'تخصيص كامل', 'جودة عالية'],
+                        en: ['Realistic avatars', '40+ languages', 'Full customization', 'High quality']
+                    },
+                    link: 'https://heygen.com'
+                },
+                {
+                    name: 'Steve AI',
+                    desc: {
+                        ar: 'إنشاء فيديوهات متحركة وحية بسهولة',
+                        en: 'Create animated and live videos easily'
+                    },
+                    features: {
+                        ar: ['رسوم متحركة', 'فيديو حي', 'قوالب جاهزة', 'سريع جداً'],
+                        en: ['Animation', 'Live video', 'Ready templates', 'Very fast']
+                    },
+                    link: 'https://steve.ai'
+                },
+                {
+                    name: 'Colossyan',
+                    desc: {
+                        ar: 'فيديوهات تعليمية وتدريبية بالذكاء الاصطناعي',
+                        en: 'Educational and training videos with AI'
+                    },
+                    features: {
+                        ar: ['محتوى تعليمي', 'مقدمون متعددون', 'ترجمة فورية', 'تفاعلي'],
+                        en: ['Educational content', 'Multiple presenters', 'Instant translation', 'Interactive']
+                    },
+                    link: 'https://colossyan.com'
+                }
+            ],
+            freelance: [
+                {
+                    name: 'Jasper AI',
+                    desc: {
+                        ar: 'مساعد كتابة محتوى قوي للمستقلين',
+                        en: 'Powerful content writing assistant for freelancers'
+                    },
+                    features: {
+                        ar: ['كتابة محتوى', '50+ قالب', 'SEO محسّن', '29 لغة'],
+                        en: ['Content writing', '50+ templates', 'SEO optimized', '29 languages']
+                    },
+                    link: 'https://jasper.ai'
+                },
+                {
+                    name: 'Copy.ai',
+                    desc: {
+                        ar: 'توليد نصوص تسويقية وإبداعية',
+                        en: 'Generate marketing and creative copy'
+                    },
+                    features: {
+                        ar: ['نصوص تسويقية', 'أفكار محتوى', '90+ أداة', 'سهل الاستخدام'],
+                        en: ['Marketing copy', 'Content ideas', '90+ tools', 'Easy to use']
+                    },
+                    link: 'https://copy.ai'
+                },
+                {
+                    name: 'Writesonic',
+                    desc: {
+                        ar: 'كتابة مقالات ومنشورات بالذكاء الاصطناعي',
+                        en: 'Write articles and posts with AI'
+                    },
+                    features: {
+                        ar: ['مقالات طويلة', 'منشورات سريعة', 'SEO مدمج', '25+ لغة'],
+                        en: ['Long articles', 'Quick posts', 'Integrated SEO', '25+ languages']
+                    },
+                    link: 'https://writesonic.com'
+                },
+                {
+                    name: 'Rytr',
+                    desc: {
+                        ar: 'مساعد كتابة بأسعار معقولة للجميع',
+                        en: 'Affordable writing assistant for everyone'
+                    },
+                    features: {
+                        ar: ['40+ قالب', '30+ لغة', 'نغمات متعددة', 'خطة مجانية'],
+                        en: ['40+ templates', '30+ languages', 'Multiple tones', 'Free plan']
+                    },
+                    link: 'https://rytr.me'
+                },
+                {
+                    name: 'Simplified',
+                    desc: {
+                        ar: 'منصة شاملة للتصميم والكتابة والفيديو',
+                        en: 'All-in-one platform for design, writing, and video'
+                    },
+                    features: {
+                        ar: ['تصميم', 'كتابة', 'فيديو', 'إدارة محتوى'],
+                        en: ['Design', 'Writing', 'Video', 'Content management']
+                    },
+                    link: 'https://simplified.com'
+                },
+                {
+                    name: 'Anyword',
+                    desc: {
+                        ar: 'كتابة نسخ تسويقية مع تنبؤ بالأداء',
+                        en: 'Write marketing copy with performance prediction'
+                    },
+                    features: {
+                        ar: ['تنبؤ بالأداء', 'نسخ تسويقية', 'A/B تلقائي', 'تحليلات'],
+                        en: ['Performance prediction', 'Marketing copy', 'Auto A/B', 'Analytics']
+                    },
+                    link: 'https://anyword.com'
+                },
+                {
+                    name: 'Longshot AI',
+                    desc: {
+                        ar: 'كتابة محتوى طويل مع التحقق من الحقائق',
+                        en: 'Write long content with fact-checking'
+                    },
+                    features: {
+                        ar: ['محتوى طويل', 'تحقق حقائق', 'SEO محسّن', 'بحث آلي'],
+                        en: ['Long content', 'Fact-checking', 'SEO optimized', 'Auto research']
+                    },
+                    link: 'https://longshot.ai'
+                },
+                {
+                    name: 'Peppertype',
+                    desc: {
+                        ar: 'إنشاء محتوى تسويقي عالي الجودة',
+                        en: 'Create high-quality marketing content'
+                    },
+                    features: {
+                        ar: ['محتوى تسويقي', 'قوالب متعددة', 'تعاون فريق', 'دعم عربي'],
+                        en: ['Marketing content', 'Multiple templates', 'Team collaboration', 'Arabic support']
+                    },
+                    link: 'https://peppertype.ai'
+                },
+                {
+                    name: 'ContentBot',
+                    desc: {
+                        ar: 'أتمتة كتابة المحتوى للمدونات والمواقع',
+                        en: 'Automate content writing for blogs and websites'
+                    },
+                    features: {
+                        ar: ['أتمتة محتوى', 'مدونات', 'منشورات اجتماعية', 'أدوات SEO'],
+                        en: ['Content automation', 'Blogs', 'Social posts', 'SEO tools']
+                    },
+                    link: 'https://contentbot.ai'
+                },
+                {
+                    name: 'Scalenut',
+                    desc: {
+                        ar: 'منصة تسويق محتوى مدعومة بالذكاء الاصطناعي',
+                        en: 'AI-powered content marketing platform'
+                    },
+                    features: {
+                        ar: ['خطط محتوى', 'بحث كلمات', 'كتابة SEO', 'تحليل منافسين'],
+                        en: ['Content plans', 'Keyword research', 'SEO writing', 'Competitor analysis']
+                    },
+                    link: 'https://scalenut.com'
+                }
+            ],
+            websites: [
+                {
+                    name: 'Wix ADI',
+                    desc: {
+                        ar: 'بناء مواقع احترافية بالذكاء الاصطناعي',
+                        en: 'Build professional websites with AI'
+                    },
+                    features: {
+                        ar: ['تصميم تلقائي', 'محتوى ذكي', 'تخصيص سهل', 'استضافة مجانية'],
+                        en: ['Auto design', 'Smart content', 'Easy customization', 'Free hosting']
+                    },
+                    link: 'https://wix.com'
+                },
+                {
+                    name: 'Framer AI',
+                    desc: {
+                        ar: 'تصميم وبناء مواقع تفاعلية',
+                        en: 'Design and build interactive websites'
+                    },
+                    features: {
+                        ar: ['توليد من نص', 'تفاعلية متقدمة', 'نشر فوري', 'تصميم حديث'],
+                        en: ['Generate from text', 'Advanced interactivity', 'Instant publishing', 'Modern design']
+                    },
+                    link: 'https://framer.com'
+                },
+                {
+                    name: '10Web',
+                    desc: {
+                        ar: 'إنشاء مواقع WordPress بالذكاء الاصطناعي',
+                        en: 'Create WordPress websites with AI'
+                    },
+                    features: {
+                        ar: ['WordPress ذكي', 'استضافة سريعة', 'تحسين تلقائي', 'نسخ احتياطي'],
+                        en: ['Smart WordPress', 'Fast hosting', 'Auto optimization', 'Backup']
+                    },
+                    link: 'https://10web.io'
+                },
+                {
+                    name: 'Durable',
+                    desc: {
+                        ar: 'بناء موقع كامل في 30 ثانية',
+                        en: 'Build a complete website in 30 seconds'
+                    },
+                    features: {
+                        ar: ['سريع جداً', 'تصميم احترافي', 'محتوى تلقائي', 'أدوات تسويق'],
+                        en: ['Very fast', 'Professional design', 'Auto content', 'Marketing tools']
+                    },
+                    link: 'https://durable.co'
+                },
+                {
+                    name: 'Hostinger AI',
+                    desc: {
+                        ar: 'منشئ مواقع بالذكاء الاصطناعي مع استضافة',
+                        en: 'AI website builder with hosting'
+                    },
+                    features: {
+                        ar: ['استضافة مدمجة', 'تصميم سريع', 'أدوات تسويق', 'دعم 24/7'],
+                        en: ['Integrated hosting', 'Quick design', 'Marketing tools', '24/7 support']
+                    },
+                    link: 'https://hostinger.com'
+                },
+                {
+                    name: 'Mixo',
+                    desc: {
+                        ar: 'إطلاق صفحة هبوط في ثوانٍ',
+                        en: 'Launch landing page in seconds'
+                    },
+                    features: {
+                        ar: ['صفحات هبوط', 'جمع إيميلات', 'تحليلات', 'تصميم سريع'],
+                        en: ['Landing pages', 'Email collection', 'Analytics', 'Quick design']
+                    },
+                    link: 'https://mixo.io'
+                },
+                {
+                    name: 'Unicorn Platform',
+                    desc: {
+                        ar: 'بناء صفحات هبوط للشركات الناشئة',
+                        en: 'Build landing pages for startups'
+                    },
+                    features: {
+                        ar: ['للشركات الناشئة', 'قوالب حديثة', 'بدون كود', 'سريع'],
+                        en: ['For startups', 'Modern templates', 'No code', 'Fast']
+                    },
+                    link: 'https://unicornplatform.com'
+                },
+                {
+                    name: 'Butternut AI',
+                    desc: {
+                        ar: 'توليد موقع كامل من وصف نصي',
+                        en: 'Generate complete website from text description'
+                    },
+                    features: {
+                        ar: ['توليد كامل', 'نص إلى موقع', 'تحرير سهل', 'نشر سريع'],
+                        en: ['Full generation', 'Text to website', 'Easy editing', 'Quick publishing']
+                    },
+                    link: 'https://butternut.ai'
+                },
+                {
+                    name: 'Wegic',
+                    desc: {
+                        ar: 'تصميم موقع بالمحادثة مع الذكاء الاصطناعي',
+                        en: 'Design website by chatting with AI'
+                    },
+                    features: {
+                        ar: ['تصميم بالمحادثة', 'تفاعلي', 'تعديل مباشر', 'سهل جداً'],
+                        en: ['Chat design', 'Interactive', 'Live editing', 'Very easy']
+                    },
+                    link: 'https://wegic.ai'
+                },
+                {
+                    name: 'Bookmark AiDA',
+                    desc: {
+                        ar: 'مساعد ذكي لبناء وإدارة المواقع',
+                        en: 'Smart assistant to build and manage websites'
+                    },
+                    features: {
+                        ar: ['بناء ذكي', 'إدارة محتوى', 'تحسين SEO', 'تحليلات متقدمة'],
+                        en: ['Smart building', 'Content management', 'SEO optimization', 'Advanced analytics']
+                    },
+                    link: 'https://bookmark.com'
+                }
+            ],
+            seo: [
+                {
+                    name: 'Surfer SEO',
+                    desc: {
+                        ar: 'تحسين المحتوى لمحركات البحث بذكاء',
+                        en: 'Optimize content for search engines with AI'
+                    },
+                    features: {
+                        ar: ['تحليل SERP', 'تحسين محتوى', 'بحث كلمات', 'درجة محتوى'],
+                        en: ['SERP analysis', 'Content optimization', 'Keyword research', 'Content score']
+                    },
+                    link: 'https://surferseo.com'
+                },
+                {
+                    name: 'Semrush AI',
+                    desc: {
+                        ar: 'مجموعة أدوات SEO شاملة مع ذكاء اصطناعي',
+                        en: 'Comprehensive SEO toolkit with AI'
+                    },
+                    features: {
+                        ar: ['بحث كلمات', 'تحليل منافسين', 'تدقيق موقع', 'تتبع ترتيب'],
+                        en: ['Keyword research', 'Competitor analysis', 'Site audit', 'Rank tracking']
+                    },
+                    link: 'https://semrush.com'
+                },
+                {
+                    name: 'Frase',
+                    desc: {
+                        ar: 'بحث وكتابة محتوى محسّن لـ SEO',
+                        en: 'Research and write SEO-optimized content'
+                    },
+                    features: {
+                        ar: ['بحث محتوى', 'كتابة SEO', 'تحليل منافسين', 'موجز محتوى'],
+                        en: ['Content research', 'SEO writing', 'Competitor analysis', 'Content brief']
+                    },
+                    link: 'https://frase.io'
+                },
+                {
+                    name: 'MarketMuse',
+                    desc: {
+                        ar: 'تخطيط وتحسين استراتيجية المحتوى',
+                        en: 'Plan and optimize content strategy'
+                    },
+                    features: {
+                        ar: ['استراتيجية محتوى', 'تحليل عميق', 'تحسين محتوى', 'بحث موضوعات'],
+                        en: ['Content strategy', 'Deep analysis', 'Content optimization', 'Topic research']
+                    },
+                    link: 'https://marketmuse.com'
+                },
+                {
+                    name: 'Clearscope',
+                    desc: {
+                        ar: 'تحسين المحتوى لترتيب أعلى في جوجل',
+                        en: 'Optimize content for higher Google ranking'
+                    },
+                    features: {
+                        ar: ['تحسين محتوى', 'بحث كلمات', 'درجة جودة', 'تكامل مع محررات'],
+                        en: ['Content optimization', 'Keyword research', 'Quality score', 'Editor integration']
+                    },
+                    link: 'https://clearscope.io'
+                },
+                {
+                    name: 'NeuronWriter',
+                    desc: {
+                        ar: 'كتابة محتوى محسّن مع تحليل NLP',
+                        en: 'Write optimized content with NLP analysis'
+                    },
+                    features: {
+                        ar: ['تحليل NLP', 'تحسين محتوى', 'بحث كلمات', 'مقارنة منافسين'],
+                        en: ['NLP analysis', 'Content optimization', 'Keyword research', 'Competitor comparison']
+                    },
+                    link: 'https://neuronwriter.com'
+                },
+                {
+                    name: 'Outranking',
+                    desc: {
+                        ar: 'منصة شاملة لإنشاء محتوى SEO',
+                        en: 'Complete platform for creating SEO content'
+                    },
+                    features: {
+                        ar: ['إنشاء محتوى', 'تحسين SEO', 'موجز محتوى', 'تحليل SERP'],
+                        en: ['Content creation', 'SEO optimization', 'Content brief', 'SERP analysis']
+                    },
+                    link: 'https://outranking.io'
+                },
+                {
+                    name: 'WriterZen',
+                    desc: {
+                        ar: 'سير عمل كامل لإنشاء محتوى SEO',
+                        en: 'Complete workflow for creating SEO content'
+                    },
+                    features: {
+                        ar: ['بحث موضوعات', 'تجميع كلمات', 'إنشاء محتوى', 'فحص انتحال'],
+                        en: ['Topic research', 'Keyword clustering', 'Content creation', 'Plagiarism check']
+                    },
+                    link: 'https://writerzen.net'
+                },
+                {
+                    name: 'PageOptimizer Pro',
+                    desc: {
+                        ar: 'تحسين صفحات الويب لمحركات البحث',
+                        en: 'Optimize web pages for search engines'
+                    },
+                    features: {
+                        ar: ['تحسين صفحات', 'تحليل منافسين', 'توصيات دقيقة', 'تقارير شاملة'],
+                        en: ['Page optimization', 'Competitor analysis', 'Precise recommendations', 'Comprehensive reports']
+                    },
+                    link: 'https://pageoptimizer.pro'
+                },
+                {
+                    name: 'SEO.ai',
+                    desc: {
+                        ar: 'كتابة محتوى SEO بالذكاء الاصطناعي',
+                        en: 'Write SEO content with AI'
+                    },
+                    features: {
+                        ar: ['كتابة SEO', 'بحث كلمات', 'تحليل محتوى', 'تحسين تلقائي'],
+                        en: ['SEO writing', 'Keyword research', 'Content analysis', 'Auto optimization']
+                    },
+                    link: 'https://seo.ai'
+                }
+            ]
+        };
+
+        // State
+        let currentLang = 'ar';
+        let currentCategory = 'all';
+        let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+        let searchQuery = '';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeCategories();
+            renderTools();
+            updateFavoritesCount();
+            attachEventListeners();
+        });
+
+        // Initialize categories
+        function initializeCategories() {
+            const categoriesNav = document.getElementById('categoriesNav');
+            const categories = ['all', ...Object.keys(toolsData)];
+            
+            categoriesNav.innerHTML = categories.map(cat => `
+                <button class="category-btn ${cat === 'all' ? 'active' : ''}" onclick="filterByCategory('${cat}')">
+                    <span>${translations[currentLang].categories[cat]}</span>
+                </button>
+            `).join('');
+        }
+
+        // Attach event listeners
+        function attachEventListeners() {
+            document.getElementById('langToggle').addEventListener('click', toggleLanguage);
+            document.getElementById('showAllBtn').addEventListener('click', () => filterByCategory('all'));
+            document.getElementById('favoritesBtn').addEventListener('click', showFavorites);
+            document.getElementById('searchBox').addEventListener('input', handleSearch);
+        }
+
+        // Toggle language
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            
+            updateUIText();
+            initializeCategories();
+            renderTools();
+        }
+
+        // Update UI text
+        function updateUIText() {
+            const t = translations[currentLang];
+            document.getElementById('logoText').textContent = t.logoText;
+            document.getElementById('searchBox').placeholder = t.searchPlaceholder;
+            document.getElementById('showAllText').textContent = t.showAllText;
+            document.getElementById('favoritesText').textContent = t.favoritesText;
+            document.getElementById('mainTitle').textContent = t.mainTitle;
+            document.getElementById('mainSubtitle').textContent = t.mainSubtitle;
+            document.getElementById('noResultsTitle').textContent = t.noResultsTitle;
+            document.getElementById('noResultsText').textContent = t.noResultsText;
+            document.getElementById('langToggle').textContent = currentLang === 'ar' ? 'English' : 'العربية';
+        }
+
+        // Filter by category
+        function filterByCategory(category) {
+            currentCategory = category;
+            searchQuery = '';
+            document.getElementById('searchBox').value = '';
+            
+            // Update active button
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.closest('.category-btn').classList.add('active');
+            
+            renderTools();
+        }
+
+        // Show favorites
+        function showFavorites() {
+            currentCategory = 'favorites';
+            searchQuery = '';
+            document.getElementById('searchBox').value = '';
+            
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            renderTools();
+        }
+
+        // Handle search
+        function handleSearch(e) {
+            searchQuery = e.target.value.toLowerCase();
+            renderTools();
+        }
+
+        // Get filtered tools
+        function getFilteredTools() {
+            let tools = [];
+            
+            if (currentCategory === 'favorites') {
+                Object.keys(toolsData).forEach(cat => {
+                    toolsData[cat].forEach(tool => {
+                        if (favorites.includes(tool.name)) {
+                            tools.push({ ...tool, category: cat });
+                        }
+                    });
+                });
+            } else if (currentCategory === 'all') {
+                Object.keys(toolsData).forEach(cat => {
+                    toolsData[cat].forEach(tool => {
+                        tools.push({ ...tool, category: cat });
+                    });
+                });
+            } else {
+                tools = toolsData[currentCategory].map(tool => ({ ...tool, category: currentCategory }));
+            }
+            
+            if (searchQuery) {
+                tools = tools.filter(tool => {
+                    const name = tool.name.toLowerCase();
+                    const desc = typeof tool.desc === 'object' ? tool.desc[currentLang].toLowerCase() : tool.desc.toLowerCase();
+                    return name.includes(searchQuery) || desc.includes(searchQuery);
+                });
+            }
+            
+            return tools;
+        }
+
+        // Render tools
+        function renderTools() {
+            const toolsGrid = document.getElementById('toolsGrid');
+            const noResults = document.getElementById('noResults');
+            const tools = getFilteredTools();
+            
+            if (tools.length === 0) {
+                toolsGrid.innerHTML = '';
+                noResults.style.display = 'block';
+                return;
+            }
+            
+            noResults.style.display = 'none';
+            const t = translations[currentLang];
+            
+            let html = '';
+            tools.forEach((tool, index) => {
+                const desc = typeof tool.desc === 'object' ? tool.desc[currentLang] : tool.desc;
+                const features = typeof tool.features === 'object' && Array.isArray(tool.features[currentLang]) ? 
+                    tool.features[currentLang] : tool.features;
+                const isFavorite = favorites.includes(tool.name);
+                
+                // Add interleaved ad every 6 tools (3)
+                if (index > 0 && index % 6 === 0) {
+                    html += `
+                        <div class="ad-interleaved">
+                            <span class="ad-label">إعلان</span>
+                            <div class="ad-interleaved-icon">💎</div>
+                            <h3 class="ad-interleaved-title">مساحة إعلانية</h3>
+                            <p class="ad-interleaved-text">[ ضع إعلانك هنا - 300x250 أو محتوى مخصص ]</p>
+                            <!-- ضع كود إعلانك هنا -->
+                        </div>
+                    `;
+                }
+                
+                html += `
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <h3 class="tool-name">${tool.name}</h3>
+                            <span class="favorite-icon ${isFavorite ? 'active' : ''}" onclick="toggleFavorite('${tool.name}')">
+                                ${isFavorite ? '❤️' : '🤍'}
+                            </span>
+                        </div>
+                        <p class="tool-desc">${desc}</p>
+                        <div class="features">
+                            <h4>${t.mainFeatures}</h4>
+                            <ul>
+                                ${features.map(f => `<li>${f}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <a href="${tool.link}" target="_blank" class="tool-link">${t.visitTool}</a>
+                    </div>
+                `;
+            });
+            
+            toolsGrid.innerHTML = html;
+        }
+
+        // Toggle favorite
+        function toggleFavorite(toolName) {
+            const index = favorites.indexOf(toolName);
+            if (index > -1) {
+                favorites.splice(index, 1);
+            } else {
+                favorites.push(toolName);
+            }
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            updateFavoritesCount();
+            renderTools();
+        }
+
+        // Update favorites count
+        function updateFavoritesCount() {
+            document.getElementById('favCount').textContent = favorites.length;
+        }
+    </script>
+</body>
+</html>
